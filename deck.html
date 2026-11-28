@@ -622,20 +622,20 @@
               <div class="metric-strip">
                 <div class="ink-panel">
                   <p class="stat-num tabular-nums">98</p>
-                  <p class="stat-label">Slow 4G Mobile Lighthouse score</p>
+                  <p class="stat-label">Lighthouse Performance (min 90)</p>
                 </div>
                 <div class="cloud-panel">
                   <p class="stat-num tabular-nums">0 px</p>
-                  <p class="stat-label">Size grid shift (CLS 0.000)</p>
+                  <p class="stat-label">Grid shift (CLS 0.000)</p>
                 </div>
                 <div class="cloud-panel">
-                  <p class="stat-num tabular-nums">26</p>
-                  <p class="stat-label">8 Dec sizes live on Vercel</p>
+                  <p class="stat-num tabular-nums">108 × 52</p>
+                  <p class="stat-label">Button size in px (min 44 px)</p>
                 </div>
               </div>
 
               <p class="prose">
-                I rebuilt the 375 px product page and shipped it to Vercel from GitHub. Every element above the size grid holds its exact height from first paint, so shoppers on Slow 4G tap the size they meant to tap.
+                I rebuilt the 375 px phone page from the launch plan, locked every above-the-fold box, and shipped it to Vercel. Runners tap their exact size without pinching the screen or chasing moving buttons.
               </p>
             </div>
 
@@ -666,13 +666,13 @@
           <div class="split-hero">
             <div>
               <p class="prose" style="margin-bottom: 20px;">
-                This is the live page at 375 × 812. The shoe photo, price, size selector, and Add to Bag button all fit on the first screen without pinching.
+                Live Vercel page at 375 × 812 (<code>nike-size-run-mu.vercel.app</code>). Photo, price, all 26 sizes, and Add to Bag fit on the first screen without pinching.
               </p>
 
               <div class="spec-list">
                 <div class="spec-row">
-                  <span class="spec-key">Header</span>
-                  <span class="spec-val">56 px bar with Search and Bag icons</span>
+                  <span class="spec-key">Live URL</span>
+                  <span class="spec-val tabular-nums">https://nike-size-run-mu.vercel.app</span>
                 </div>
                 <div class="spec-row">
                   <span class="spec-key">Photo stage</span>
@@ -684,7 +684,7 @@
                 </div>
                 <div class="spec-row">
                   <span class="spec-key">Size grid</span>
-                  <span class="spec-val">108 × 52 px buttons, M 5.5 / W 7 active, 9 sold out disabled</span>
+                  <span class="spec-val">108 × 52 px buttons, exact left counts (1, 2, 4 left), 9 sold out</span>
                 </div>
                 <div class="spec-row">
                   <span class="spec-key">Primary CTA</span>
@@ -696,7 +696,7 @@
             <div class="phone-frame">
               <img
                 src="./phone-screenshot-size-selected.png"
-                alt="375 px phone screenshot showing M 5.5 / W 7 selected and sold-out sizes disabled"
+                alt="Live Vercel 375 px phone screenshot showing M 5.5 / W 7 selected, exact low-stock counts, and sold-out sizes disabled"
               />
             </div>
           </div>
@@ -799,34 +799,34 @@
           <div class="split-even">
             <div class="causal-list">
               <div class="causal-item">
-                <span class="causal-stage">1. Pinching</span>
+                <span class="causal-stage">1. Zooming</span>
                 <div>
-                  <p class="causal-title">Desktop layout shrunk to phone</p>
-                  <p class="prose">Small targets forced shoppers to pinch-to-zoom before reading sizes.</p>
+                  <p class="causal-title">Desktop layout forced runners to pinch</p>
+                  <p class="prose">Shrunk text and tiny buttons forced runners to pinch-to-zoom on a phone before reading sizes.</p>
                 </div>
               </div>
 
               <div class="causal-item">
-                <span class="causal-stage">2. Slow 4G</span>
+                <span class="causal-stage">2. First build</span>
                 <div>
-                  <p class="causal-title">Three elements loaded late</p>
-                  <p class="prose">An unsized hero image, an unlocked price box during font swap, and client-fetched <code>sizes.json</code> changed page height after paint.</p>
+                  <p class="causal-title">First Slow 4G trace exposed three movers</p>
+                  <p class="prose">Unsized photo, price box without <code>min-height</code> during font swap, and client-fetched <code>sizes.json</code> shifted height after paint.</p>
                 </div>
               </div>
 
               <div class="causal-item">
-                <span class="causal-stage">3. Mis-tap</span>
+                <span class="causal-stage">3. Moving grid</span>
                 <div>
-                  <p class="causal-title">Grid jumped under the thumb</p>
-                  <p class="prose">As a shopper tapped M 8, the row dropped and registered the wrong size.</p>
+                  <p class="causal-title">Buttons dropped under the runner's thumb</p>
+                  <p class="prose">As a runner tapped M 8, the row shifted down and registered the wrong size or a sold-out cell.</p>
                 </div>
               </div>
 
               <div class="causal-item is-outcome">
                 <span class="causal-stage">4. Returns</span>
                 <div>
-                  <p class="causal-title">Wrong orders and lost stock</p>
-                  <p class="prose">Shoppers either hit a sold-out size and left or bought the wrong size and returned it.</p>
+                  <p class="causal-title">Wrong orders and lost launch stock</p>
+                  <p class="prose">Runners either abandoned their bag or ordered the wrong size and returned the shoes.</p>
                 </div>
               </div>
             </div>
@@ -1040,24 +1040,24 @@
 
             <div>
               <p class="prose" style="margin-bottom: 18px;">
-                I paired locked layout boxes with strict stock matching against the 8 December snapshot so unavailable sizes cannot be tapped.
+                Proof across all four project steps, from the original 375 px plan to the live Vercel deploy.
               </p>
               <div class="spec-list">
                 <div class="spec-row">
-                  <span class="spec-key">Studio WebP photos</span>
-                  <span class="spec-val">Two 750 × 750 images compressed to 23 KB and 28 KB</span>
+                  <span class="spec-key">1. Page plan</span>
+                  <span class="spec-val">375 px spec + speed-budget.json (90 min, 0 px shift, 44 px min)</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Locked price and font</span>
-                  <span class="spec-val">min-height: 28 px on price, font-synthesis: none</span>
+                  <span class="spec-key">2. Phone build</span>
+                  <span class="spec-val">Next.js 16 + Nike DESIGN.md + 23 KB studio WebP photos</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Sold-out matching</span>
-                  <span class="spec-val">!in_stock || stock_status === 'sold_out' disables 9 sizes</span>
+                  <span class="spec-key">3. Still size grid</span>
+                  <span class="spec-val">Locked 375×375 photo, 32 px price box, pre-hydrated 26 sizes</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-key">Nike design system</span>
-                  <span class="spec-val">Applied DESIGN.md (#111111, #ffffff, #f5f5f5, pill CTAs)</span>
+                  <span class="spec-key">4. Live page</span>
+                  <span class="spec-val">Vercel auto-deploy + 9 sold-out sizes disabled (!in_stock)</span>
                 </div>
               </div>
             </div>
@@ -1139,12 +1139,16 @@
               </div>
               <div class="spec-list">
                 <div class="spec-row" style="border-color: #39393b;">
-                  <span class="spec-key" style="color: #9e9ea0;">CLS (size grid shift)</span>
-                  <span class="spec-val tabular-nums" style="color: #ffffff;">0.000 (0 px)</span>
+                  <span class="spec-key" style="color: #9e9ea0;">Lighthouse Performance</span>
+                  <span class="spec-val tabular-nums" style="color: #ffffff;">98 / 100 (budget ≥ 90)</span>
                 </div>
                 <div class="spec-row" style="border-color: #39393b;">
-                  <span class="spec-key" style="color: #9e9ea0;">FCP / LCP</span>
-                  <span class="spec-val tabular-nums" style="color: #ffffff;">0.9 s / 2.0 s</span>
+                  <span class="spec-key" style="color: #9e9ea0;">Grid shift</span>
+                  <span class="spec-val tabular-nums" style="color: #ffffff;">0 px (CLS 0.000)</span>
+                </div>
+                <div class="spec-row" style="border-color: #39393b;">
+                  <span class="spec-key" style="color: #9e9ea0;">Button size</span>
+                  <span class="spec-val tabular-nums" style="color: #ffffff;">108 × 52 px (budget ≥ 44 px)</span>
                 </div>
               </div>
             </div>
