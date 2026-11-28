@@ -766,14 +766,12 @@ export default function MobileProductPage() {
                     </span>
                   )}
 
-                  {!isSoldOut && isLowStock && !isPicked && (
-                    <span className="mt-1 text-[10px] font-medium leading-none text-[#d30005]">
-                      Few left
-                    </span>
-                  )}
-
-                  {!isSoldOut && isPicked && isLowStock && (
-                    <span className="mt-1 text-[10px] font-medium leading-none text-[#e5e5e5]">
+                  {!isSoldOut && isLowStock && (
+                    <span
+                      className={`mt-1 text-[10px] font-medium leading-none ${
+                        isPicked ? 'text-[#e5e5e5]' : 'text-[#d30005]'
+                      }`}
+                    >
                       {s.stock_quantity} left
                     </span>
                   )}
@@ -789,12 +787,6 @@ export default function MobileProductPage() {
             >
               Please select a size.
             </div>
-          )}
-
-          {selectedSize && selectedSize.stock_status === 'low_stock' && (
-            <p className="m-0 mt-2 text-[12px] font-medium text-[#d30005] tabular-nums">
-              Just a few left ({selectedSize.stock_quantity} remaining in {selectedSize.size_label}).
-            </p>
           )}
         </section>
 
