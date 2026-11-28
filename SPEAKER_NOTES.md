@@ -82,7 +82,9 @@ Fourth, on the live page, the 9 sold-out sizes from the December 8 snapshot are 
 **What to say:**
 "Finally, I connected the GitHub repo directly to Vercel so every update deploys automatically, and added two automated checks that run on every push.
 
-One check compares the live size list against the December 8 stock snapshot so a sold-out size can never accidentally go live as available. The second runs Mobile Lighthouse against the live Vercel URL to confirm our three results hold: 98 out of 100 on Performance, 0 px grid shift, and 108 by 52 px buttons."
+One check compares the live size list against the December 8 stock snapshot so a sold-out size can never accidentally go live as available. The second runs Mobile Lighthouse against the live Vercel URL to confirm our three results hold: 98 out of 100 on Performance, 0 px grid shift, and 108 by 52 px buttons.
+
+My biggest lesson from this project is simple: never judge a mobile page on fast office Wi-Fi. Throttling to Slow 4G early exposed the exact layout jumps shoppers hit in real life. As a next step, I would lock the price row to a single non-wrapping line as well, so even a longer sale or currency label cannot push the size grid down."
 
 ---
 
